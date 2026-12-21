@@ -1,0 +1,266 @@
+/* =========================================================
+   RDM CyberCloud Kabupaten Cianjur — Custom Styles
+   Modern Government / Enterprise SaaS Polish
+========================================================= */
+
+:root {
+  --emerald-deep: #064E3B;
+  --emerald-brand: #059669;
+  --amber-accent: #D97706;
+  --bg-light: #F8FAFC;
+  --bg-dark: #0F172A;
+}
+
+/* Smooth Header Shadow on Scroll */
+#siteHeader.is-scrolled {
+  box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.25);
+}
+
+/* Subtle Hero Surface & Grid Texture */
+.hero-surface {
+  background: linear-gradient(180deg, #ECFDF5 0%, #F8FAFC 100%);
+}
+.dark .hero-surface {
+  background: linear-gradient(180deg, #062C22 0%, #0F172A 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 78, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 78, 59, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+}
+.dark .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.06) 1px, transparent 1px);
+}
+
+.hero-glow {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(217, 119, 6, 0.06) 45%, transparent 72%);
+  filter: blur(28px);
+}
+.dark .hero-glow {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(217, 119, 6, 0.08) 45%, transparent 72%);
+}
+
+/* Navigation Links */
+.nav-link {
+  color: #475569;
+}
+.nav-link:hover {
+  color: #064E3B;
+  background-color: #ECFDF5;
+}
+.nav-link.active {
+  color: #064E3B;
+  background-color: #D1FAE5;
+}
+.dark .nav-link {
+  color: #CBD5E1;
+}
+.dark .nav-link:hover {
+  color: #FFFFFF;
+  background-color: rgba(30, 41, 59, 0.9);
+}
+.dark .nav-link.active {
+  color: #6EE7B7;
+  background-color: rgba(6, 78, 59, 0.55);
+}
+
+/* Filter Pills */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.35rem;
+  padding: 0 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #475569;
+  background-color: #F1F5F9;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.filter-pill:hover {
+  background-color: #E2E8F0;
+  color: #0F172A;
+}
+.filter-pill.active {
+  background-color: #064E3B;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(6, 78, 59, 0.4);
+}
+.filter-pill .pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background-color: rgba(15, 23, 42, 0.08);
+  color: #475569;
+}
+.filter-pill.active .pill-count {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.dark .filter-pill {
+  color: #CBD5E1;
+  background-color: rgba(15, 23, 42, 0.65);
+  border-color: rgba(51, 65, 85, 0.7);
+}
+.dark .filter-pill:hover {
+  background-color: rgba(51, 65, 85, 0.85);
+  color: #FFFFFF;
+}
+.dark .filter-pill.active {
+  background-color: #059669;
+  color: #FFFFFF;
+  border-color: #10B981;
+}
+.dark .filter-pill .pill-count {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #CBD5E1;
+}
+.dark .filter-pill.active .pill-count {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* View Switcher */
+.view-switch-btn {
+  color: #64748B;
+}
+.view-switch-btn.active {
+  background-color: #FFFFFF;
+  color: #064E3B;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+.dark .view-switch-btn {
+  color: #94A3B8;
+}
+.dark .view-switch-btn.active {
+  background-color: #1E293B;
+  color: #6EE7B7;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Cards Hover & Entrance Animation */
+.stat-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+.madrasah-card {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease;
+  animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.madrasah-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px -14px rgba(5, 150, 105, 0.22), 0 6px 14px -6px rgba(15, 23, 42, 0.08);
+  border-color: rgba(5, 150, 105, 0.45);
+}
+.dark .madrasah-card:hover {
+  box-shadow: 0 16px 34px -14px rgba(16, 185, 129, 0.18), 0 6px 14px -6px rgba(0, 0, 0, 0.45);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-section {
+  animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Modal & Drawer Animations */
+.modal-backdrop .modal-panel {
+  animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.drawer-backdrop .drawer-panel {
+  animation: drawerSlide 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes drawerSlide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Toast Notification */
+.toast-item {
+  pointer-events: auto;
+  animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast-item.is-leaving {
+  animation: toastOut 0.22s ease forwards;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+/* Hide Scrollbar on Horizontal Pill Row */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tabular Numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

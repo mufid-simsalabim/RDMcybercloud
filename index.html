@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDM CyberCloud — Portal Daftar Link Akses RDM Madrasah Kab. Cianjur</title>
+  <meta
+    name="description"
+    content="Portal Resmi Daftar Link Akses Rapor Digital Madrasah (RDM) CyberCloud Kabupaten Cianjur — Kementerian Agama Kabupaten Cianjur."
+  />
+
+  <!-- Favicon SVG -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23064E3B'/%3E%3Cpath d='M22.5 21H10.5a4.5 4.5 0 0 1-.8-8.93A6 6 0 0 1 21.3 11a4 4 0 0 1 1.2 10z' fill='%23FFFFFF'/%3E%3Ccircle cx='22.5' cy='10.5' r='3' fill='%23D97706'/%3E%3C/svg%3E"
+  />
+
+  <!-- Pre-apply Theme to Prevent Flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('rdm_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              300: '#6EE7B7',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+              950: '#022C22',
+            },
+            amber: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+          },
+          boxShadow: {
+            soft: '0 2px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -4px rgba(15, 23, 42, 0.04)',
+            'soft-lg': '0 10px 30px -10px rgba(6, 78, 59, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
+            'card-hover': '0 14px 32px -12px rgba(5, 150, 105, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
+            glow: '0 0 0 4px rgba(5, 150, 105, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 dark:bg-[#0F172A] dark:text-slate-100 font-sans antialiased transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC HEADER
+  ========================================================== -->
+  <header
+    id="siteHeader"
+    class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl transition-all duration-300"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px] gap-3">
+        <!-- Brand Logo -->
+        <button
+          type="button"
+          data-nav="home"
+          class="flex items-center gap-3 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-xl p-1 -ml-1"
+          aria-label="Kembali ke Beranda RDM CyberCloud"
+        >
+          <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-900 to-emerald-600 text-white shadow-soft group-hover:scale-[1.03] transition-transform">
+            <i data-lucide="cloud" class="w-5 h-5 stroke-[2.2]"></i>
+            <span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-amber-500 ring-2 ring-white dark:ring-[#0F172A]"></span>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-2">
+              <span class="text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                RDM <span class="text-emerald-700 dark:text-emerald-400">CyberCloud</span>
+              </span>
+              <span class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                Layanan Aktif
+              </span>
+            </div>
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+              Kabupaten Cianjur
+            </p>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
+          <button type="button" data-nav="home" class="nav-link active px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Beranda
+          </button>
+          <button type="button" data-nav="panduan" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Panduan
+          </button>
+          <button type="button" data-nav="tentang" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+            Tentang
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- Mobile Active Status Dot -->
+          <span
+            class="inline-flex md:hidden items-center justify-center h-8 w-8 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200/70 dark:border-emerald-800/70"
+            title="Layanan Aktif"
+          >
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+          </span>
+
+          <!-- Theme Toggle -->
+          <button
+            id="themeToggle"
+            type="button"
+            class="inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-emerald-700 dark:hover:text-emerald-400 transition-all"
+            aria-label="Ganti Tema Terang atau Gelap"
+            title="Ganti Tema"
+          >
+            <i data-lucide="moon" class="w-[18px] h-[18px] dark:hidden"></i>
+            <i data-lucide="sun" class="w-[18px] h-[18px] hidden dark:block"></i>
+          </button>
+
+          <!-- Auth Button Area (Updated dynamically by JS) -->
+          <div id="headerAuthArea">
+            <button
+              id="openLoginBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 h-9 sm:h-10 px-3 sm:px-4 rounded-xl border border-emerald-800/15 dark:border-emerald-500/30 bg-emerald-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 dark:hover:bg-emerald-500 shadow-sm hover:shadow-soft transition-all"
+            >
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Login Admin</span>
+              <span class="sm:hidden">Admin</span>
+            </button>
+          </div>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all"
+            aria-label="Buka Menu Navigasi"
+          >
+            <i data-lucide="menu" class="w-[18px] h-[18px]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobileNav" class="lg:hidden hidden pb-4 pt-2 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="flex flex-col gap-1">
+          <button type="button" data-nav="home" class="nav-link active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">
+            <i data-lucide="home" class="w-4 h-4"></i> Beranda
+          </button>
+          <button type="button" data-nav="panduan" class="nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Panduan
+          </button>
+          <button type="button" data-nav="tentang" class="nav-link flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left">
+            <i data-lucide="info" class="w-4 h-4"></i> Tentang
+          </button>
+          <div class="mt-2 pt-2 border-t border-slate-200/60 dark:border-slate-800/60 px-3.5 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-400">
+              <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+              Status Server: Layanan Aktif
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+  ========================================================== -->
+  <main class="flex-1">
+
+    <!-- =======================
+         VIEW: BERANDA (PUBLIK)
+    ======================== -->
+    <section id="viewHome" class="view-section">
+      <!-- Hero & Search Center -->
+      <div class="hero-surface relative overflow-hidden border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        <div class="hero-glow absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full pointer-events-none" aria-hidden="true"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-16 text-center">
+          <!-- Official Pill -->
+          <div class="inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-800/90 border border-emerald-200/80 dark:border-emerald-800/80 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 shadow-sm mb-5 backdrop-blur">
+            <i data-lucide="badge-check" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+            Kementerian Agama Kabupaten Cianjur
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] max-w-3xl mx-auto">
+            Daftar Link Akses
+            <span class="bg-gradient-to-r from-emerald-900 via-emerald-600 to-emerald-500 dark:from-emerald-400 dark:via-emerald-300 dark:to-teal-300 bg-clip-text text-transparent">
+              RDM Madrasah
+            </span>
+          </h1>
+
+          <p class="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-normal leading-relaxed">
+            Portal Resmi Akses Rapor Digital Madrasah Kabupaten Cianjur — cepat, terpusat, dan mudah dijangkau untuk seluruh operator, guru, serta wali kelas.
+          </p>
+
+          <!-- Prominent Real-time Search Bar -->
+          <div class="mt-8 sm:mt-10 max-w-2xl mx-auto">
+            <div class="relative group">
+              <div class="absolute inset-y-0 left-0 pl-4 sm:pl-5 flex items-center pointer-events-none">
+                <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-emerald-600 dark:group-focus-within:text-emerald-400 transition-colors"></i>
+              </div>
+              <input
+                id="publicSearchInput"
+                type="search"
+                autocomplete="off"
+                placeholder="Cari Nama Madrasah, NSM, atau Kecamatan (contoh: Cianjur, Cipanas, MAN)..."
+                class="w-full h-14 sm:h-[60px] pl-12 sm:pl-14 pr-24 sm:pr-28 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 text-sm sm:text-base shadow-soft-lg focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 transition-all"
+              />
+              <div class="absolute inset-y-0 right-0 pr-3 sm:pr-4 flex items-center gap-2">
+                <button
+                  id="clearSearchBtn"
+                  type="button"
+                  class="hidden inline-flex items-center justify-center h-8 w-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                  aria-label="Hapus pencarian"
+                >
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+                <kbd class="hidden sm:inline-flex items-center px-2 py-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/80 border border-slate-200 dark:border-slate-600 rounded-lg">
+                  /
+                </kbd>
+              </div>
+            </div>
+            <p class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+              Pencarian bersifat real-time — ketik kata kunci untuk menyaring daftar secara instan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Container -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10 pb-16">
+        <!-- 4 Dynamic Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 mb-8 sm:mb-10">
+          <!-- Stat 1: Total Madrasah -->
+          <div class="stat-card bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Madrasah
+                </p>
+                <p id="statTotal" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                  0
+                </p>
+                <p class="mt-1 text-[11px] sm:text-xs text-emerald-700 dark:text-emerald-400 font-medium">
+                  <span id="statAktifCount">0</span> layanan aktif
+                </p>
+              </div>
+              <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/60">
+                <i data-lucide="school" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 2: Total Kecamatan -->
+          <div class="stat-card bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Total Kecamatan
+                </p>
+                <p id="statKecamatan" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                  0
+                </p>
+                <p class="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  Wilayah Kab. Cianjur
+                </p>
+              </div>
+              <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/60">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 3: Jumlah MI -->
+          <div class="stat-card bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Madrasah Ibtidaiyah
+                </p>
+                <p id="statMI" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                  0
+                </p>
+                <p class="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  Jenjang MI terdaftar
+                </p>
+              </div>
+              <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-900/60">
+                <i data-lucide="book-marked" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stat 4: Jumlah MTs / MA -->
+          <div class="stat-card bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  MTs / MA
+                </p>
+                <p id="statMTsMA" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                  0
+                </p>
+                <p id="statMTsMABreakdown" class="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  0 MTs • 0 MA
+                </p>
+              </div>
+              <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/60">
+                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & View Controls Bar -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-soft p-3.5 sm:p-4 mb-6">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
+            <!-- Jenjang Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Filter Jenjang Madrasah">
+              <button type="button" data-filter-jenjang="Semua" class="filter-pill active shrink-0">
+                Semua <span class="pill-count" data-count-jenjang="Semua">0</span>
+              </button>
+              <button type="button" data-filter-jenjang="MI" class="filter-pill shrink-0">
+                MI <span class="pill-count" data-count-jenjang="MI">0</span>
+              </button>
+              <button type="button" data-filter-jenjang="MTs" class="filter-pill shrink-0">
+                MTs <span class="pill-count" data-count-jenjang="MTs">0</span>
+              </button>
+              <button type="button" data-filter-jenjang="MA" class="filter-pill shrink-0">
+                MA <span class="pill-count" data-count-jenjang="MA">0</span>
+              </button>
+            </div>
+
+            <!-- Kecamatan Dropdown & View Switcher -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+              <div class="relative flex-1 sm:flex-initial min-w-[190px]">
+                <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <select
+                  id="kecamatanFilter"
+                  class="w-full h-10 pl-9 pr-8 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 appearance-none cursor-pointer transition-all"
+                  aria-label="Filter Kecamatan"
+                >
+                  <option value="Semua">Semua Kecamatan</option>
+                </select>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              </div>
+
+              <!-- View Switcher -->
+              <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-900/70 border border-slate-200/70 dark:border-slate-700/70 shrink-0" role="group" aria-label="Pilih Tampilan">
+                <button
+                  type="button"
+                  data-view-mode="grid"
+                  class="view-switch-btn active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                  title="Tampilan Grid Kartu"
+                >
+                  <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Grid</span>
+                </button>
+                <button
+                  type="button"
+                  data-view-mode="table"
+                  class="view-switch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                  title="Tampilan Tabel Ringkas"
+                >
+                  <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Tabel</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Results Meta -->
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+            <p id="resultsSummary">Menampilkan <strong class="text-slate-800 dark:text-slate-200">0</strong> madrasah</p>
+            <button
+              id="resetFiltersBtn"
+              type="button"
+              class="hidden inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
+            >
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid View Container -->
+        <div id="madrasahGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+        <!-- Compact Table View Container -->
+        <div id="madrasahTableWrap" class="hidden bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-soft overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900/50 text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+                  <th class="py-3.5 px-4 sm:px-5">Madrasah</th>
+                  <th class="py-3.5 px-3">Jenjang</th>
+                  <th class="py-3.5 px-3">Kecamatan</th>
+                  <th class="py-3.5 px-3">NSM</th>
+                  <th class="py-3.5 px-3">Status</th>
+                  <th class="py-3.5 px-4 sm:px-5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="madrasahTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="publicEmptyState" class="hidden bg-white dark:bg-[#1E293B] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 sm:p-14 text-center">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mb-4">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            Madrasah tidak ditemukan
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+            Coba gunakan kata kunci pencarian lain atau ubah filter Jenjang dan Kecamatan.
+          </p>
+          <button
+            type="button"
+            id="emptyResetBtn"
+            class="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-900 dark:bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-800 dark:hover:bg-emerald-500 transition-all"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Tampilkan Semua Madrasah
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         VIEW: PANDUAN
+    ======================== -->
+    <section id="viewPanduan" class="view-section hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 border border-emerald-200 dark:border-emerald-800 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 mb-4">
+            <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Pusat Panduan
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Panduan Akses RDM CyberCloud
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Ikuti langkah sederhana berikut untuk menemukan dan membuka server Rapor Digital Madrasah dengan cepat dan aman.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-white font-bold text-sm mb-4">01</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Cari Nama Madrasah</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Ketik nama madrasah, nomor NSM, atau nama kecamatan di kolom pencarian utama. Gunakan tombol filter pill <strong>MI / MTs / MA</strong> atau dropdown Kecamatan untuk hasil yang lebih spesifik.
+            </p>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-white font-bold text-sm mb-4">02</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Periksa Status Server</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Indikator <span class="font-semibold text-emerald-600 dark:text-emerald-400">Aktif</span> menandakan server siap digunakan. Jika berstatus <span class="font-semibold text-amber-600 dark:text-amber-400">Maintenance</span>, server sedang dalam pemeliharaan berkala.
+            </p>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-white font-bold text-sm mb-4">03</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Buka atau Salin Link RDM</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Klik tombol <strong>Buka RDM ↗</strong> untuk langsung menuju halaman login RDM pada tab baru, atau klik <strong>Salin Link</strong> untuk membagikan tautan ke grup WhatsApp guru dan operator.
+            </p>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-600 text-white font-bold text-sm mb-4">04</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Login Menggunakan Akun Resmi</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Pastikan alamat URL dimulai dengan <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs font-mono">https://</code> sebelum memasukkan username dan password akun proktor/guru madrasah Anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-emerald-900 dark:bg-emerald-950/90 text-white rounded-2xl p-6 sm:p-8 border border-emerald-800 shadow-soft-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-bold">Madrasah Anda belum terdaftar atau link berubah?</h3>
+            <p class="mt-1 text-sm text-emerald-100/85">
+              Hubungi Admin RDM CyberCloud / Tim HD Kemenag Kabupaten Cianjur untuk pembaruan data tautan resmi.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-nav="home"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white text-emerald-900 font-semibold text-sm hover:bg-emerald-50 transition-colors"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Daftar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         VIEW: TENTANG
+    ======================== -->
+    <section id="viewTentang" class="view-section hidden">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-6 sm:p-10 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+          <div class="flex flex-col md:flex-row md:items-center gap-6 mb-8 pb-8 border-b border-slate-200/70 dark:border-slate-700/70">
+            <div class="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-600 text-white shadow-soft-lg">
+              <i data-lucide="cloud" class="w-8 h-8"></i>
+              <span class="absolute -top-1 -right-1 h-4 w-4 rounded-full bg-amber-500 ring-2 ring-white dark:ring-[#1E293B]"></span>
+            </div>
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Tentang RDM CyberCloud Kabupaten Cianjur
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                Portal direktori terpadu yang dirancang untuk mempermudah akses layanan Rapor Digital Madrasah (RDM) bagi seluruh jenjang MI, MTs, dan MA di lingkungan Kementerian Agama Kabupaten Cianjur.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-900/50 p-5 border border-slate-200/70 dark:border-slate-700/60">
+              <i data-lucide="shield-check" class="w-6 h-6 text-emerald-700 dark:text-emerald-400 mb-3"></i>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Terverifikasi & Aman</h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Seluruh tautan RDM divalidasi dengan protokol HTTPS dan dikelola langsung oleh administrator resmi.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-900/50 p-5 border border-slate-200/70 dark:border-slate-700/60">
+              <i data-lucide="zap" class="w-6 h-6 text-amber-600 dark:text-amber-400 mb-3"></i>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Cepat & Responsif</h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Antarmuka ringan yang optimal diakses melalui smartphone, tablet, maupun desktop kapan saja.
+              </p>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-900/50 p-5 border border-slate-200/70 dark:border-slate-700/60">
+              <i data-lucide="database" class="w-6 h-6 text-indigo-600 dark:text-indigo-400 mb-3"></i>
+              <h3 class="font-bold text-slate-900 dark:text-white text-sm">Siap Terintegrasi Cloud</h3>
+              <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Arsitektur layer data terpisah (<code class="font-mono text-[11px]">dataService</code>) siap disambungkan ke Firebase Firestore & Auth.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+              <i data-lucide="building-2" class="w-4 h-4 text-emerald-700 dark:text-emerald-400"></i>
+              <span>Kementerian Agama Kabupaten Cianjur • Jawa Barat</span>
+            </div>
+            <button
+              type="button"
+              data-nav="home"
+              class="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
+            >
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================
+         VIEW: ADMIN DASHBOARD
+    ======================== -->
+    <section id="viewAdmin" class="view-section hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Admin Banner Header -->
+        <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 rounded-2xl p-6 sm:p-7 text-white shadow-soft-lg mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3 py-1 text-[11px] font-semibold text-emerald-100 mb-3">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+              Panel Administrator • Mode Kelola Penuh
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Manajemen Data Madrasah
+            </h2>
+            <p class="mt-1 text-sm text-emerald-100/80">
+              Tambah, perbarui, impor/ekspor CSV, dan kelola status layanan server RDM Kabupaten Cianjur.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="adminAddBtn"
+              type="button"
+              class="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-sm transition-all"
+            >
+              <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+              Tambah Madrasah
+            </button>
+            <button
+              id="adminBackPublicBtn"
+              type="button"
+              class="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition-all"
+            >
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              Lihat Publik
+            </button>
+            <button
+              id="adminLogoutBtn"
+              type="button"
+              class="inline-flex items-center gap-2 h-11 px-4 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white font-semibold text-sm transition-all"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Quick Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Data</p>
+            <p id="adminStatTotal" class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</p>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Server Aktif</p>
+            <p id="adminStatAktif" class="mt-1 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">0</p>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Maintenance</p>
+            <p id="adminStatMaintenance" class="mt-1 text-2xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">0</p>
+          </div>
+          <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-4 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Kecamatan</p>
+            <p id="adminStatKec" class="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">0</p>
+          </div>
+        </div>
+
+        <!-- Admin Toolbar: Search, Filter, CSV Import/Export -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-soft p-4 mb-5">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+            <!-- Search & Filters -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+              <div class="relative flex-1 max-w-md">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                  id="adminSearchInput"
+                  type="search"
+                  placeholder="Cari nama, NSM, kecamatan, atau URL..."
+                  class="w-full h-10 pl-10 pr-4 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                />
+              </div>
+
+              <select
+                id="adminJenjangFilter"
+                class="h-10 px-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
+              >
+                <option value="Semua">Semua Jenjang</option>
+                <option value="MI">MI</option>
+                <option value="MTs">MTs</option>
+                <option value="MA">MA</option>
+              </select>
+
+              <select
+                id="adminStatusFilter"
+                class="h-10 px-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
+              >
+                <option value="Semua">Semua Status</option>
+                <option value="Aktif">Aktif</option>
+                <option value="Maintenance">Maintenance</option>
+              </select>
+            </div>
+
+            <!-- CSV & Utility Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="downloadTemplateBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                title="Unduh template format CSV"
+              >
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-slate-500"></i>
+                Template CSV
+              </button>
+
+              <label
+                for="csvImportInput"
+                class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 cursor-pointer transition-colors"
+              >
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                Import CSV
+                <input id="csvImportInput" type="file" accept=".csv,text/csv" class="sr-only" />
+              </label>
+
+              <button
+                id="csvExportBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Export CSV
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Table -->
+        <div class="bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-soft overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900/60 text-[11px] uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+                  <th class="py-3.5 px-4 sm:px-5">Madrasah</th>
+                  <th class="py-3.5 px-3">Jenjang</th>
+                  <th class="py-3.5 px-3">Kecamatan</th>
+                  <th class="py-3.5 px-3">NSM / NPSN</th>
+                  <th class="py-3.5 px-3">URL Akses RDM</th>
+                  <th class="py-3.5 px-3">Status</th>
+                  <th class="py-3.5 px-4 sm:px-5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-slate-100 dark:divide-slate-700/60 text-sm"></tbody>
+            </table>
+          </div>
+          <div id="adminEmptyState" class="hidden py-12 text-center">
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">Tidak ada data yang cocok dengan filter.</p>
+          </div>
+        </div>
+
+        <!-- Demo Notice & Reset -->
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
+          <p class="flex items-center gap-1.5">
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+            Mode Demo Lokal: Perubahan disimpan di <code class="font-mono">localStorage</code> melalui layer <code class="font-mono">dataService</code>.
+          </p>
+          <button
+            id="resetDemoDataBtn"
+            type="button"
+            class="inline-flex items-center gap-1 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 font-medium transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset ke Data Awal
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#0F172A] mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
+        <p class="text-center sm:text-left font-medium">
+          © 2026 <span class="text-slate-700 dark:text-slate-200 font-semibold">RDM CyberCloud Kabupaten Cianjur</span> • Kemenag Kab. Cianjur
+        </p>
+        <p class="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 tracking-wide">
+          Developed by <span class="font-semibold text-emerald-700/90 dark:text-emerald-400/90">MufidTech</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL: LOGIN ADMIN
+  ========================================================== -->
+  <div id="loginModal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="modal-panel relative w-full max-w-md bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="p-6 sm:p-7">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-900 text-white shadow-sm">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 id="loginModalTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">
+                Login Admin
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Akses pengelolaan data RDM CyberCloud
+              </p>
+            </div>
+          </div>
+          <button type="button" data-close-modal="loginModal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" aria-label="Tutup">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="loginForm" class="space-y-4" novalidate>
+          <div id="loginError" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/80 px-3.5 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-300 flex items-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="loginErrorText">Username atau password salah.</span>
+          </div>
+
+          <div>
+            <label for="loginUsername" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Username / Email Admin
+            </label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="loginUsername"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="admin@rdmcianjur.go.id"
+                class="w-full h-11 pl-10 pr-4 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Password
+            </label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="loginPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+                class="w-full h-11 pl-10 pr-11 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+              />
+              <button
+                id="togglePasswordBtn"
+                type="button"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
+                aria-label="Tampilkan atau sembunyikan password"
+              >
+                <i data-lucide="eye" class="w-4 h-4" id="togglePasswordIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            id="loginSubmitBtn"
+            class="w-full h-11 rounded-xl bg-emerald-900 dark:bg-emerald-600 hover:bg-emerald-800 dark:hover:bg-emerald-500 text-white text-sm font-bold shadow-sm hover:shadow-soft transition-all flex items-center justify-center gap-2"
+          >
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            Masuk ke Panel Admin
+          </button>
+        </form>
+
+        <!-- Discreet Demo Info -->
+        <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/70">
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed text-center">
+            Akun Demo: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-slate-700 dark:text-slate-300">admin</code> / <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-slate-700 dark:text-slate-300">cianjur2026</code>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRAWER: FORM TAMBAH / EDIT MADRASAH
+  ========================================================== -->
+  <div id="formDrawer" class="drawer-backdrop hidden fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="formDrawerTitle">
+    <div class="drawer-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="drawer-panel relative w-full max-w-lg bg-white dark:bg-[#1E293B] h-full shadow-2xl border-l border-slate-200 dark:border-slate-700 flex flex-col">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-slate-700">
+        <div>
+          <h3 id="formDrawerTitle" class="text-lg font-extrabold text-slate-900 dark:text-white">
+            Tambah Madrasah
+          </h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Lengkapi informasi link akses server RDM madrasah.
+          </p>
+        </div>
+        <button type="button" data-close-modal="formDrawer" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" aria-label="Tutup Form">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <form id="madrasahForm" class="flex-1 overflow-y-auto p-6 space-y-5" novalidate>
+        <input type="hidden" id="fieldId" />
+
+        <div>
+          <label for="fieldNama" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            Nama Madrasah <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="fieldNama"
+            type="text"
+            required
+            placeholder="Contoh: MTsN 1 Cianjur"
+            class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+          />
+          <p id="errNama" class="hidden mt-1 text-xs text-rose-600 dark:text-rose-400 font-medium"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fieldJenjang" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Jenjang <span class="text-rose-500">*</span>
+            </label>
+            <select
+              id="fieldJenjang"
+              required
+              class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+            >
+              <option value="">Pilih Jenjang</option>
+              <option value="MI">MI (Madrasah Ibtidaiyah)</option>
+              <option value="MTs">MTs (Madrasah Tsanawiyah)</option>
+              <option value="MA">MA (Madrasah Aliyah)</option>
+            </select>
+            <p id="errJenjang" class="hidden mt-1 text-xs text-rose-600 dark:text-rose-400 font-medium"></p>
+          </div>
+
+          <div>
+            <label for="fieldKecamatan" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              Kecamatan <span class="text-rose-500">*</span>
+            </label>
+            <select
+              id="fieldKecamatan"
+              required
+              class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+            >
+              <option value="">Pilih Kecamatan</option>
+            </select>
+            <p id="errKecamatan" class="hidden mt-1 text-xs text-rose-600 dark:text-rose-400 font-medium"></p>
+          </div>
+        </div>
+
+        <div>
+          <label for="fieldNsm" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            NSM / NPSN <span class="text-slate-400 font-normal">(opsional)</span>
+          </label>
+          <input
+            id="fieldNsm"
+            type="text"
+            placeholder="Contoh: 121132030001"
+            class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+          />
+        </div>
+
+        <div>
+          <label for="fieldUrl" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            URL Akses RDM <span class="text-rose-500">*</span>
+          </label>
+          <input
+            id="fieldUrl"
+            type="url"
+            required
+            placeholder="https://rdm.madrasah.cianjur.sch.id"
+            class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+          />
+          <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Wajib menggunakan format protokol aman <code class="font-mono">https://</code></p>
+          <p id="errUrl" class="hidden mt-1 text-xs text-rose-600 dark:text-rose-400 font-medium"></p>
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            Status Server
+          </span>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="status-radio cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:border-emerald-400 transition-colors">
+              <input type="radio" name="fieldStatus" value="Aktif" checked class="accent-emerald-600 w-4 h-4" />
+              <span class="flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Aktif
+              </span>
+            </label>
+            <label class="status-radio cursor-pointer flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 hover:border-amber-400 transition-colors">
+              <input type="radio" name="fieldStatus" value="Maintenance" class="accent-amber-600 w-4 h-4" />
+              <span class="flex items-center gap-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span> Maintenance
+              </span>
+            </label>
+          </div>
+        </div>
+      </form>
+
+      <!-- Drawer Footer -->
+      <div class="px-6 py-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/40 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          data-close-modal="formDrawer"
+          class="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+        >
+          Batal
+        </button>
+        <button
+          type="submit"
+          form="madrasahForm"
+          id="formSaveBtn"
+          class="h-10 px-5 rounded-xl bg-emerald-900 dark:bg-emerald-600 hover:bg-emerald-800 dark:hover:bg-emerald-500 text-white text-sm font-bold shadow-sm transition-all inline-flex items-center gap-2"
+        >
+          <i data-lucide="save" class="w-4 h-4"></i>
+          Simpan Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: KONFIRMASI HAPUS
+  ========================================================== -->
+  <div id="deleteModal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-overlay absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="modal-panel relative w-full max-w-md bg-white dark:bg-[#1E293B] rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-2xl p-6">
+      <div class="flex items-start gap-4">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/60">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="deleteModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">
+            Hapus Data Madrasah?
+          </h3>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Apakah Anda yakin ingin menghapus <strong id="deleteTargetName" class="text-slate-900 dark:text-white"></strong> dari daftar? Tindakan ini tidak dapat dibatalkan.
+          </p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          data-close-modal="deleteModal"
+          class="h-10 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="confirmDeleteBtn"
+          class="h-10 px-5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow-sm transition-colors inline-flex items-center gap-1.5"
+        >
+          <i data-lucide="trash-2" class="w-4 h-4"></i> Ya, Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER
+  ========================================================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Scripts (Classic order for seamless file:// & http:// compatibility) -->
+  <script src="js/config.js"></script>
+  <script src="js/dataService.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
