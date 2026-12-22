@@ -1,6 +1,6 @@
 # RDM CyberCloud Kabupaten Cianjur
 
-Portal web modern, responsif penuh, dan *enterprise-grade* untuk **Daftar Link Akses Rapor Digital Madrasah (RDM)** di lingkungan Kementerian Agama Kabupaten Cianjur.
+Portal web modern, responsif penuh, dan *enterprise-grade* untuk **Daftar Link Akses Rapor Digital Madrasah (RDM)** di wilayah Kabupaten Cianjur.
 
 ## Struktur Proyek
 
@@ -33,8 +33,8 @@ Klik tombol **Login Admin** di pojok kanan atas header:
 ### Halaman Publik (Read-Only)
 - Sticky glassmorphic header dengan badge status **Layanan Aktif**, navigasi (`Beranda`, `Panduan`, `Tentang`), toggle **Light / Dark Mode** (tersimpan di `localStorage`), dan tombol **Login Admin**.
 - Pencarian real-time berdasarkan **Nama Madrasah**, **NSM**, atau **Kecamatan** (shortcut keyboard `/`).
-- 4 kartu statistik dinamis (Total Madrasah, Total Kecamatan, MI, MTs/MA).
-- Filter pill jenjang (`Semua`, `MI`, `MTs`, `MA`), dropdown **Kecamatan**, dan switcher tampilan **Grid / Compact Table**.
+- 4 kartu statistik dinamis (Total Madrasah, Total Kecamatan, RA/MI, MTs/MA).
+- Filter pill jenjang (`Semua`, `RA`, `MI`, `MTs`, `MA`), dropdown **Kecamatan**, dan switcher tampilan **Grid / Compact Table**.
 - Tombol **Buka RDM ↗** (tab baru) dan **Salin Link** (dengan toast notification *"Link berhasil disalin!"*).
 
 ### Panel Admin (Full CRUD)

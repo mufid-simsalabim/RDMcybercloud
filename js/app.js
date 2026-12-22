@@ -43,12 +43,31 @@
     updateHeaderAuth();
     syncViewSwitcherUI();
 
+    authService.onAuthStateChanged(function (session) {
+      state.session = session;
+      updateHeaderAuth();
+      if (state.activeView === 'admin') {
+        if (!session) {
+          setActiveView('home');
+        } else {
+          updateAdminStats();
+          renderAdminTable();
+        }
+      }
+    });
+
     await loadData();
     UI.refreshIcons();
   }
 
   async function loadData() {
-    state.madrasah = await dataService.getAll();
+    try {
+      state.madrasah = await dataService.getAll();
+    } catch (err) {
+      console.error('Gagal memuat data Firestore:', err);
+      state.madrasah = [];
+      UI.showToast(err.message || 'Gagal memuat data dari Firestore.', 'error');
+    }
     updatePublicStats();
     populatePublicKecamatanFilter();
     renderPublicList();
@@ -184,6 +203,7 @@
     var list = state.madrasah;
     var total = list.length;
     var aktif = list.filter(function (m) { return m.status === 'Aktif'; }).length;
+    var ra = list.filter(function (m) { return m.jenjang === 'RA'; }).length;
     var mi = list.filter(function (m) { return m.jenjang === 'MI'; }).length;
     var mts = list.filter(function (m) { return m.jenjang === 'MTs'; }).length;
     var ma = list.filter(function (m) { return m.jenjang === 'MA'; }).length;
@@ -196,13 +216,15 @@
     $('statTotal').textContent = total;
     $('statAktifCount').textContent = aktif;
     $('statKecamatan').textContent = kecSet.size;
-    $('statMI').textContent = mi;
+    $('statRAMI').textContent = ra + mi;
+    $('statRAMIBreakdown').textContent = ra + ' RA • ' + mi + ' MI';
     $('statMTsMA').textContent = mts + ma;
     $('statMTsMABreakdown').textContent = mts + ' MTs • ' + ma + ' MA';
 
     // Update pill counts
     var pillMap = {
       Semua: total,
+      RA: ra,
       MI: mi,
       MTs: mts,
       MA: ma,
@@ -928,11 +950,15 @@
       reader.readAsText(file, 'UTF-8');
     });
 
-    // Reset Demo Data
+    // Seed Default Sample Data to Firestore
     $('resetDemoDataBtn').addEventListener('click', async function () {
-      await dataService.resetToDefault();
-      await loadData();
-      UI.showToast('Data dikembalikan ke data awal demo (15 madrasah).', 'info');
+      try {
+        var count = await dataService.seedDefaultData();
+        await loadData();
+        UI.showToast(count + ' contoh data madrasah berhasil disimpan ke Firestore.', 'success');
+      } catch (err) {
+        UI.showToast(err.message, 'error');
+      }
     });
   }
 

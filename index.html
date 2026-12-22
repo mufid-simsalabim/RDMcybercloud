@@ -6,7 +6,7 @@
   <title>RDM CyberCloud — Portal Daftar Link Akses RDM Madrasah Kab. Cianjur</title>
   <meta
     name="description"
-    content="Portal Resmi Daftar Link Akses Rapor Digital Madrasah (RDM) CyberCloud Kabupaten Cianjur — Kementerian Agama Kabupaten Cianjur."
+    content="Portal Daftar Link Akses Rapor Digital Madrasah (RDM) CyberCloud Kabupaten Cianjur."
   />
 
   <!-- Favicon SVG -->
@@ -113,9 +113,9 @@
             <i data-lucide="cloud" class="w-5 h-5 stroke-[2.2]"></i>
             <span class="absolute -top-1 -right-1 h-3 w-3 rounded-full bg-amber-500 ring-2 ring-white dark:ring-[#0F172A]"></span>
           </div>
-          <div class="leading-tight">
+          <div class="leading-tight min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-[15px] sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <span class="text-[14px] sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
                 RDM <span class="text-emerald-700 dark:text-emerald-400">CyberCloud</span>
               </span>
               <span class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/80">
@@ -126,7 +126,7 @@
                 Layanan Aktif
               </span>
             </div>
-            <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
               Kabupaten Cianjur
             </p>
           </div>
@@ -236,7 +236,7 @@
           <!-- Official Pill -->
           <div class="inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-800/90 border border-emerald-200/80 dark:border-emerald-800/80 px-3.5 py-1.5 text-xs font-semibold text-emerald-800 dark:text-emerald-300 shadow-sm mb-5 backdrop-blur">
             <i data-lucide="badge-check" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
-            Kementerian Agama Kabupaten Cianjur
+            Portal Akses RDM CyberCloud • Kab. Cianjur
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] max-w-3xl mx-auto">
@@ -328,18 +328,18 @@
             </div>
           </div>
 
-          <!-- Stat 3: Jumlah MI -->
+          <!-- Stat 3: Jumlah RA / MI -->
           <div class="stat-card bg-white dark:bg-[#1E293B] rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                  Madrasah Ibtidaiyah
+                  RA / MI
                 </p>
-                <p id="statMI" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                <p id="statRAMI" class="mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                   0
                 </p>
-                <p class="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Jenjang MI terdaftar
+                <p id="statRAMIBreakdown" class="mt-1 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  0 RA • 0 MI
                 </p>
               </div>
               <div class="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 border border-teal-100 dark:border-teal-900/60">
@@ -376,6 +376,9 @@
             <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" role="tablist" aria-label="Filter Jenjang Madrasah">
               <button type="button" data-filter-jenjang="Semua" class="filter-pill active shrink-0">
                 Semua <span class="pill-count" data-count-jenjang="Semua">0</span>
+              </button>
+              <button type="button" data-filter-jenjang="RA" class="filter-pill shrink-0">
+                RA <span class="pill-count" data-count-jenjang="RA">0</span>
               </button>
               <button type="button" data-filter-jenjang="MI" class="filter-pill shrink-0">
                 MI <span class="pill-count" data-count-jenjang="MI">0</span>
@@ -505,7 +508,7 @@
             <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-900 text-white font-bold text-sm mb-4">01</div>
             <h3 class="text-base font-bold text-slate-900 dark:text-white">Cari Nama Madrasah</h3>
             <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Ketik nama madrasah, nomor NSM, atau nama kecamatan di kolom pencarian utama. Gunakan tombol filter pill <strong>MI / MTs / MA</strong> atau dropdown Kecamatan untuk hasil yang lebih spesifik.
+              Ketik nama madrasah, nomor NSM, atau nama kecamatan di kolom pencarian utama. Gunakan tombol filter pill <strong>RA / MI / MTs / MA</strong> atau dropdown Kecamatan untuk hasil yang lebih spesifik.
             </p>
           </div>
           <div class="bg-white dark:bg-[#1E293B] rounded-2xl p-6 border border-slate-200/80 dark:border-slate-700/70 shadow-soft">
@@ -535,7 +538,7 @@
           <div>
             <h3 class="text-lg font-bold">Madrasah Anda belum terdaftar atau link berubah?</h3>
             <p class="mt-1 text-sm text-emerald-100/85">
-              Hubungi Admin RDM CyberCloud / Tim HD Kemenag Kabupaten Cianjur untuk pembaruan data tautan resmi.
+              Hubungi Admin RDM CyberCloud Kabupaten Cianjur untuk pembaruan data tautan resmi.
             </p>
           </div>
           <button
@@ -565,7 +568,7 @@
                 Tentang RDM CyberCloud Kabupaten Cianjur
               </h2>
               <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                Portal direktori terpadu yang dirancang untuk mempermudah akses layanan Rapor Digital Madrasah (RDM) bagi seluruh jenjang MI, MTs, dan MA di lingkungan Kementerian Agama Kabupaten Cianjur.
+                Portal direktori terpadu yang dirancang untuk mempermudah akses layanan Rapor Digital Madrasah (RDM) bagi seluruh jenjang RA, MI, MTs, dan MA di wilayah Kabupaten Cianjur.
               </p>
             </div>
           </div>
@@ -597,7 +600,7 @@
           <div class="mt-8 pt-6 border-t border-slate-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div class="flex items-center gap-2">
               <i data-lucide="building-2" class="w-4 h-4 text-emerald-700 dark:text-emerald-400"></i>
-              <span>Kementerian Agama Kabupaten Cianjur • Jawa Barat</span>
+              <span>RDM CyberCloud Kabupaten Cianjur • Jawa Barat</span>
             </div>
             <button
               type="button"
@@ -699,6 +702,7 @@
                 class="h-10 px-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-emerald-500"
               >
                 <option value="Semua">Semua Jenjang</option>
+                <option value="RA">RA</option>
                 <option value="MI">MI</option>
                 <option value="MTs">MTs</option>
                 <option value="MA">MA</option>
@@ -770,18 +774,19 @@
           </div>
         </div>
 
-        <!-- Demo Notice & Reset -->
+        <!-- Cloud Storage Notice & Seed -->
         <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 px-1">
           <p class="flex items-center gap-1.5">
-            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
-            Mode Demo Lokal: Perubahan disimpan di <code class="font-mono">localStorage</code> melalui layer <code class="font-mono">dataService</code>.
+            <i data-lucide="cloud" class="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"></i>
+            Terhubung ke <strong class="font-semibold text-slate-700 dark:text-slate-200">Firebase Cloud Firestore</strong> (<code class="font-mono">hostingrdm-18a01</code>).
           </p>
           <button
             id="resetDemoDataBtn"
             type="button"
-            class="inline-flex items-center gap-1 text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 font-medium transition-colors"
+            class="inline-flex items-center gap-1 text-slate-500 hover:text-emerald-700 dark:hover:text-emerald-400 font-medium transition-colors"
+            title="Tambahkan 18 contoh data madrasah ke Firestore jika database masih kosong"
           >
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset ke Data Awal
+            <i data-lucide="database-zap" class="w-3.5 h-3.5"></i> Isi Data Contoh (18 Madrasah)
           </button>
         </div>
       </div>
@@ -795,7 +800,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-[13px] text-slate-500 dark:text-slate-400">
         <p class="text-center sm:text-left font-medium">
-          © 2026 <span class="text-slate-700 dark:text-slate-200 font-semibold">RDM CyberCloud Kabupaten Cianjur</span> • Kemenag Kab. Cianjur
+          © 2026 <span class="text-slate-700 dark:text-slate-200 font-semibold">RDM CyberCloud Kabupaten Cianjur</span>
         </p>
         <p class="text-[11px] sm:text-xs text-slate-400 dark:text-slate-500 tracking-wide">
           Developed by <span class="font-semibold text-emerald-700/90 dark:text-emerald-400/90">MufidTech</span>
@@ -888,10 +893,10 @@
           </button>
         </form>
 
-        <!-- Discreet Demo Info -->
+        <!-- Firebase Auth Info -->
         <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-700/70">
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed text-center">
-            Akun Demo: <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-slate-700 dark:text-slate-300">admin</code> / <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-slate-700 dark:text-slate-300">cianjur2026</code>
+            Gunakan akun Email & Password Admin yang terdaftar di <strong class="text-slate-700 dark:text-slate-300">Firebase Authentication</strong>.
           </p>
         </div>
       </div>
@@ -948,6 +953,7 @@
               class="w-full h-11 px-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
             >
               <option value="">Pilih Jenjang</option>
+              <option value="RA">RA (Raudhatul Athfal)</option>
               <option value="MI">MI (Madrasah Ibtidaiyah)</option>
               <option value="MTs">MTs (Madrasah Tsanawiyah)</option>
               <option value="MA">MA (Madrasah Aliyah)</option>
@@ -1082,6 +1088,11 @@
        TOAST NOTIFICATION CONTAINER
   ========================================================== -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 pointer-events-none max-w-sm w-[calc(100%-2.5rem)]" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Firebase SDK (Compat CDN — zero build step) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
   <!-- Scripts (Classic order for seamless file:// & http:// compatibility) -->
   <script src="js/config.js"></script>

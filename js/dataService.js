@@ -1,46 +1,77 @@
 /**
- * RDM CyberCloud Kabupaten Cianjur — Data & Auth Service Layer
+ * RDM CyberCloud Kabupaten Cianjur — Firebase Data & Auth Service Layer
  * -------------------------------------------------------------------------
- * Semua operasi CRUD & autentikasi dipisahkan di layer ini dengan antarmuka
- * async berbasis Promise agar mudah diganti ke Firebase Firestore &
- * Firebase Authentication di tahap produksi tanpa mengubah kode UI.
+ * Terhubung langsung ke Firebase Firestore & Firebase Authentication
+ * untuk proyek: hostingrdm-18a01
  */
 (function (global) {
   'use strict';
 
   var Config = global.RDMConfig;
-  var STORAGE_KEY = Config.STORAGE_KEYS.MADRASAH;
-  var SESSION_KEY = Config.STORAGE_KEYS.ADMIN_SESSION;
+  var COLLECTION = Config.FIRESTORE_COLLECTION || 'madrasah';
 
-  function generateId() {
-    return 'rdm-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-  }
+  var app = null;
+  var auth = null;
+  var db = null;
+  var cachedItems = [];
 
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
-
-  function readStore() {
+  if (global.firebase && Config.USE_FIREBASE && Config.FIREBASE_CONFIG) {
     try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        var seed = clone(Config.DEFAULT_MADRASAH_DATA);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-        return seed;
-      }
-      var parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) {
-        return clone(Config.DEFAULT_MADRASAH_DATA);
-      }
-      return parsed;
+      app = global.firebase.apps && global.firebase.apps.length
+        ? global.firebase.app()
+        : global.firebase.initializeApp(Config.FIREBASE_CONFIG);
+      auth = global.firebase.auth();
+      db = global.firebase.firestore();
     } catch (err) {
-      console.error('Gagal membaca localStorage:', err);
-      return clone(Config.DEFAULT_MADRASAH_DATA);
+      console.error('Gagal menginisialisasi Firebase:', err);
     }
   }
 
-  function writeStore(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  function ensureDb() {
+    if (!db) {
+      throw new Error('Koneksi Firebase Firestore belum siap. Periksa koneksi internet Anda.');
+    }
+    return db;
+  }
+
+  function ensureAuth() {
+    if (!auth) {
+      throw new Error('Layanan Firebase Authentication belum siap.');
+    }
+    return auth;
+  }
+
+  function translateFirestoreError(err) {
+    var code = err && err.code ? String(err.code) : '';
+    if (code === 'permission-denied') {
+      return 'Akses ditolak oleh Firestore Security Rules. Pastikan Anda sudah login Admin dan rules sudah diatur.';
+    }
+    if (code === 'unavailable') {
+      return 'Tidak dapat terhubung ke server Firebase. Periksa koneksi internet Anda.';
+    }
+    return (err && err.message) || 'Terjadi kesalahan pada database Firestore.';
+  }
+
+  function translateAuthError(err) {
+    var code = err && err.code ? String(err.code) : '';
+    switch (code) {
+      case 'auth/invalid-credential':
+      case 'auth/wrong-password':
+      case 'auth/user-not-found':
+        return 'Email atau password Admin tidak sesuai.';
+      case 'auth/invalid-email':
+        return 'Format email Admin tidak valid.';
+      case 'auth/too-many-requests':
+        return 'Terlalu banyak percobaan login gagal. Coba lagi beberapa saat lagi.';
+      case 'auth/user-disabled':
+        return 'Akun Admin ini telah dinonaktifkan.';
+      case 'auth/operation-not-allowed':
+        return 'Metode login Email/Password belum diaktifkan di Firebase Console.';
+      case 'auth/network-request-failed':
+        return 'Koneksi internet bermasalah saat mencoba login.';
+      default:
+        return (err && err.message) || 'Gagal login ke panel Admin.';
+    }
   }
 
   function isValidHttpsUrl(url) {
@@ -57,10 +88,11 @@
 
   function normalizeMadrasah(input) {
     var jenjang = String(input.jenjang || '').trim();
-    var validJenjang = ['MI', 'MTs', 'MA'];
+    var validJenjang = ['RA', 'MI', 'MTs', 'MA'];
     if (validJenjang.indexOf(jenjang) === -1) {
       var lower = jenjang.toLowerCase();
-      if (lower === 'mts') jenjang = 'MTs';
+      if (lower === 'ra') jenjang = 'RA';
+      else if (lower === 'mts') jenjang = 'MTs';
       else if (lower === 'mi') jenjang = 'MI';
       else if (lower === 'ma') jenjang = 'MA';
     }
@@ -121,23 +153,63 @@
   }
 
   /* =========================================================
-     dataService (Firestore-ready API)
+     dataService (Firebase Firestore)
   ========================================================= */
   var dataService = {
     isValidHttpsUrl: isValidHttpsUrl,
 
     async getAll() {
-      var items = readStore();
-      return items.sort(function (a, b) {
-        return a.nama.localeCompare(b.nama, 'id');
-      });
+      try {
+        var firestore = ensureDb();
+        var snapshot = await firestore.collection(COLLECTION).get();
+        var items = [];
+        snapshot.forEach(function (doc) {
+          var d = doc.data() || {};
+          items.push({
+            id: doc.id,
+            nama: d.nama || '',
+            jenjang: d.jenjang || 'MI',
+            kecamatan: d.kecamatan || '',
+            nsm: d.nsm || '',
+            url: d.url || '',
+            status: d.status === 'Maintenance' ? 'Maintenance' : 'Aktif',
+            updatedAt: d.updatedAt || '',
+          });
+        });
+        items.sort(function (a, b) {
+          return a.nama.localeCompare(b.nama, 'id');
+        });
+        cachedItems = items;
+        return items;
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
     async getById(id) {
-      var items = readStore();
-      return items.find(function (item) {
+      var found = cachedItems.find(function (item) {
         return item.id === id;
-      }) || null;
+      });
+      if (found) return found;
+
+      try {
+        var firestore = ensureDb();
+        var doc = await firestore.collection(COLLECTION).doc(id).get();
+        if (!doc.exists) return null;
+        var d = doc.data() || {};
+        return {
+          id: doc.id,
+          nama: d.nama || '',
+          jenjang: d.jenjang || 'MI',
+          kecamatan: d.kecamatan || '',
+          nsm: d.nsm || '',
+          url: d.url || '',
+          status: d.status === 'Maintenance' ? 'Maintenance' : 'Aktif',
+          updatedAt: d.updatedAt || '',
+        };
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
     async create(payload) {
@@ -146,20 +218,22 @@
         throw new Error('Data madrasah belum lengkap atau format URL bukan https:// yang valid.');
       }
 
-      var items = readStore();
-      var newItem = {
-        id: generateId(),
-        nama: data.nama,
-        jenjang: data.jenjang,
-        kecamatan: data.kecamatan,
-        nsm: data.nsm,
-        url: data.url,
-        status: data.status,
-        updatedAt: new Date().toISOString(),
-      };
-      items.unshift(newItem);
-      writeStore(items);
-      return newItem;
+      try {
+        var firestore = ensureDb();
+        var record = {
+          nama: data.nama,
+          jenjang: data.jenjang,
+          kecamatan: data.kecamatan,
+          nsm: data.nsm,
+          url: data.url,
+          status: data.status,
+          updatedAt: new Date().toISOString(),
+        };
+        var ref = await firestore.collection(COLLECTION).add(record);
+        return Object.assign({ id: ref.id }, record);
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
     async update(id, payload) {
@@ -168,52 +242,71 @@
         throw new Error('Data madrasah belum lengkap atau format URL bukan https:// yang valid.');
       }
 
-      var items = readStore();
-      var index = items.findIndex(function (item) {
-        return item.id === id;
-      });
-      if (index === -1) {
-        throw new Error('Data madrasah tidak ditemukan.');
+      try {
+        var firestore = ensureDb();
+        var record = Object.assign({}, data, {
+          updatedAt: new Date().toISOString(),
+        });
+        await firestore.collection(COLLECTION).doc(id).update(record);
+        return Object.assign({ id: id }, record);
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
       }
-
-      items[index] = Object.assign({}, items[index], data, {
-        updatedAt: new Date().toISOString(),
-      });
-      writeStore(items);
-      return items[index];
     },
 
     async toggleStatus(id) {
-      var items = readStore();
-      var index = items.findIndex(function (item) {
-        return item.id === id;
-      });
-      if (index === -1) {
+      var current = await this.getById(id);
+      if (!current) {
         throw new Error('Data madrasah tidak ditemukan.');
       }
-
-      var nextStatus = items[index].status === 'Aktif' ? 'Maintenance' : 'Aktif';
-      items[index] = Object.assign({}, items[index], {
-        status: nextStatus,
-        updatedAt: new Date().toISOString(),
-      });
-      writeStore(items);
-      return items[index];
+      var nextStatus = current.status === 'Aktif' ? 'Maintenance' : 'Aktif';
+      try {
+        var firestore = ensureDb();
+        await firestore.collection(COLLECTION).doc(id).update({
+          status: nextStatus,
+          updatedAt: new Date().toISOString(),
+        });
+        return Object.assign({}, current, { status: nextStatus });
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
     async remove(id) {
-      var items = readStore();
-      var filtered = items.filter(function (item) {
-        return item.id !== id;
-      });
-      writeStore(filtered);
-      return true;
+      try {
+        var firestore = ensureDb();
+        await firestore.collection(COLLECTION).doc(id).delete();
+        return true;
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
-    async resetToDefault() {
-      var seed = clone(Config.DEFAULT_MADRASAH_DATA);
-      writeStore(seed);
-      return seed;
+    async seedDefaultData() {
+      try {
+        var firestore = ensureDb();
+        var colRef = firestore.collection(COLLECTION);
+        var batch = firestore.batch();
+        var now = new Date().toISOString();
+
+        Config.DEFAULT_MADRASAH_DATA.forEach(function (item) {
+          var docRef = colRef.doc(item.id);
+          batch.set(docRef, {
+            nama: item.nama,
+            jenjang: item.jenjang,
+            kecamatan: item.kecamatan,
+            nsm: item.nsm || '',
+            url: item.url,
+            status: item.status || 'Aktif',
+            updatedAt: now,
+          });
+        });
+
+        await batch.commit();
+        return Config.DEFAULT_MADRASAH_DATA.length;
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
     async bulkImportFromCsv(csvText) {
@@ -243,8 +336,7 @@
         throw new Error('Header CSV wajib memuat: Nama Madrasah, Jenjang, Kecamatan, URL.');
       }
 
-      var items = readStore();
-      var imported = 0;
+      var validRecords = [];
       var skipped = 0;
 
       for (var i = 1; i < lines.length; i++) {
@@ -260,7 +352,7 @@
 
         if (
           !candidate.nama ||
-          ['MI', 'MTs', 'MA'].indexOf(candidate.jenjang) === -1 ||
+          ['RA', 'MI', 'MTs', 'MA'].indexOf(candidate.jenjang) === -1 ||
           !candidate.kecamatan ||
           !isValidHttpsUrl(candidate.url)
         ) {
@@ -268,21 +360,31 @@
           continue;
         }
 
-        items.push({
-          id: generateId(),
-          nama: candidate.nama,
-          jenjang: candidate.jenjang,
-          kecamatan: candidate.kecamatan,
-          nsm: candidate.nsm,
-          url: candidate.url,
-          status: candidate.status,
+        validRecords.push(Object.assign({}, candidate, {
           updatedAt: new Date().toISOString(),
-        });
-        imported++;
+        }));
       }
 
-      writeStore(items);
-      return { imported: imported, skipped: skipped };
+      if (validRecords.length === 0) {
+        return { imported: 0, skipped: skipped };
+      }
+
+      try {
+        var firestore = ensureDb();
+        var colRef = firestore.collection(COLLECTION);
+        var chunkSize = 400; // batas batch Firestore adalah 500 operasi
+        for (var start = 0; start < validRecords.length; start += chunkSize) {
+          var batch = firestore.batch();
+          var chunk = validRecords.slice(start, start + chunkSize);
+          chunk.forEach(function (rec) {
+            batch.set(colRef.doc(), rec);
+          });
+          await batch.commit();
+        }
+        return { imported: validRecords.length, skipped: skipped };
+      } catch (err) {
+        throw new Error(translateFirestoreError(err));
+      }
     },
 
     buildCsv(items) {
@@ -306,6 +408,7 @@
     buildCsvTemplate() {
       var sample = [
         ['Nama Madrasah', 'Jenjang', 'Kecamatan', 'NSM/NPSN', 'URL Akses RDM', 'Status'].join(','),
+        ['RA Contoh Cianjur', 'RA', 'Cianjur', '101232030998', 'https://rdm.racontoh.sch.id', 'Aktif'].join(','),
         ['MI Contoh Cianjur', 'MI', 'Cianjur', '111232030999', 'https://rdm.micontoh.sch.id', 'Aktif'].join(','),
         ['MTs Contoh Cipanas', 'MTs', 'Cipanas', '121232030888', 'https://rdm.mtscontoh.sch.id', 'Maintenance'].join(','),
       ];
@@ -314,44 +417,50 @@
   };
 
   /* =========================================================
-     authService (Firebase Auth-ready API)
+     authService (Firebase Authentication)
   ========================================================= */
+  function mapFirebaseUser(user) {
+    if (!user) return null;
+    return {
+      uid: user.uid,
+      email: user.email || '',
+      displayName: user.displayName || user.email || 'Admin RDM CyberCloud',
+      role: 'admin',
+    };
+  }
+
   var authService = {
-    async signIn(username, password) {
-      var cleanUser = String(username || '').trim().toLowerCase();
+    async signIn(email, password) {
+      var cleanEmail = String(email || '').trim();
       var cleanPass = String(password || '');
-
-      // Simulasi latensi ringan agar UX terasa responsif & nyata
-      await new Promise(function (resolve) { setTimeout(resolve, 220); });
-
-      var demo = Config.DEMO_ADMIN;
-      var validUser = demo.usernames.indexOf(cleanUser) !== -1;
-      if (!validUser || cleanPass !== demo.password) {
-        throw new Error('Username/email atau password admin tidak sesuai.');
+      try {
+        var firebaseAuth = ensureAuth();
+        var cred = await firebaseAuth.signInWithEmailAndPassword(cleanEmail, cleanPass);
+        return mapFirebaseUser(cred.user);
+      } catch (err) {
+        throw new Error(translateAuthError(err));
       }
-
-      var session = {
-        email: demo.email,
-        displayName: demo.displayName,
-        role: 'admin',
-        loggedInAt: new Date().toISOString(),
-      };
-      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-      return session;
     },
 
     async signOut() {
-      localStorage.removeItem(SESSION_KEY);
+      var firebaseAuth = ensureAuth();
+      await firebaseAuth.signOut();
       return true;
     },
 
     getSession() {
-      try {
-        var raw = localStorage.getItem(SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
+      if (!auth || !auth.currentUser) return null;
+      return mapFirebaseUser(auth.currentUser);
+    },
+
+    onAuthStateChanged(callback) {
+      if (!auth) {
+        callback(null);
+        return function () {};
       }
+      return auth.onAuthStateChanged(function (user) {
+        callback(mapFirebaseUser(user));
+      });
     },
   };
 

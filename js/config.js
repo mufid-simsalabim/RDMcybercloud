@@ -40,6 +40,13 @@
   ];
 
   var JENJANG_STYLES = {
+    RA: {
+      label: 'RA',
+      fullName: 'Raudhatul Athfal',
+      badgeClass:
+        'bg-rose-50 text-rose-800 border-rose-200/80 dark:bg-rose-950/70 dark:text-rose-300 dark:border-rose-800/70',
+      accentDot: 'bg-rose-500',
+    },
     MI: {
       label: 'MI',
       fullName: 'Madrasah Ibtidaiyah',
@@ -214,6 +221,36 @@
       status: 'Aktif',
       updatedAt: '2026-12-20T09:05:00Z',
     },
+    {
+      id: 'rdm-016',
+      nama: 'RA Al-Ikhlas Cianjur',
+      jenjang: 'RA',
+      kecamatan: 'Cianjur',
+      nsm: '101232030011',
+      url: 'https://rdm.raalikhlas-cianjur.sch.id',
+      status: 'Aktif',
+      updatedAt: '2026-12-20T10:00:00Z',
+    },
+    {
+      id: 'rdm-017',
+      nama: 'RA Nurul Iman Karangtengah',
+      jenjang: 'RA',
+      kecamatan: 'Karangtengah',
+      nsm: '101232030025',
+      url: 'https://rdm.ranuruliman-kt.sch.id',
+      status: 'Aktif',
+      updatedAt: '2026-12-20T11:15:00Z',
+    },
+    {
+      id: 'rdm-018',
+      nama: 'RA Persis Cipanas',
+      jenjang: 'RA',
+      kecamatan: 'Cipanas',
+      nsm: '101232030037',
+      url: 'https://rdm.rapersis-cipanas.sch.id',
+      status: 'Aktif',
+      updatedAt: '2026-12-21T08:00:00Z',
+    },
   ];
 
   global.RDMConfig = {
@@ -224,24 +261,19 @@
       VIEW_MODE: 'rdm_view_mode',
       ADMIN_SESSION: 'rdm_admin_session_v1',
     },
-    // Kredensial demo lokal — ganti dengan Firebase Auth pada tahap produksi.
-    DEMO_ADMIN: {
-      usernames: ['admin', 'admin@rdmcianjur.go.id'],
-      password: 'cianjur2026',
-      displayName: 'Admin Kemenag Cianjur',
-      email: 'admin@rdmcianjur.go.id',
+    USE_FIREBASE: true,
+    FIRESTORE_COLLECTION: 'madrasah',
+    FIREBASE_CONFIG: {
+      apiKey: 'AIzaSyDG8PZyJ6ekZQYa-OzyfMJQ156yjmd3CQM',
+      authDomain: 'hostingrdm-18a01.firebaseapp.com',
+      projectId: 'hostingrdm-18a01',
+      storageBucket: 'hostingrdm-18a01.firebasestorage.app',
+      messagingSenderId: '44147852961',
+      appId: '1:44147852961:web:56027e78683f24fbef1a60',
+      measurementId: 'G-5BZ4C2PPXT',
     },
     KECAMATAN_LIST: KECAMATAN_LIST,
     JENJANG_STYLES: JENJANG_STYLES,
     DEFAULT_MADRASAH_DATA: DEFAULT_MADRASAH_DATA,
-    // Siap diisi saat migrasi ke Firebase Firestore & Auth:
-    FIREBASE_CONFIG_TEMPLATE: {
-      apiKey: 'YOUR_API_KEY',
-      authDomain: 'YOUR_PROJECT.firebaseapp.com',
-      projectId: 'YOUR_PROJECT_ID',
-      storageBucket: 'YOUR_PROJECT.appspot.com',
-      messagingSenderId: 'YOUR_SENDER_ID',
-      appId: 'YOUR_APP_ID',
-    },
   };
 })(window);
